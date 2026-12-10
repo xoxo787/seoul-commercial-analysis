@@ -1,4 +1,4 @@
-# 데이터 파이프라인 검증 보고서 — 작업자 A
+# 데이터 파이프라인 검증 보고서
 
 검증일: 2026-10-22, 브랜치 `feat/web-service`.
 공개 원본의 실제 값으로 239개 역 JSON을 생성했으며, Python 3.12.12와 3.14.6에서 검증했다.
@@ -15,8 +15,7 @@
 | 5. 이용허락 | 공식 데이터셋 이용조건 확인·출처 표기 | OA-12914, OA-15572, OA-21232 모두 공공누리 1유형; JSON의 sources와 아래 출처에 표기 | true |
 | 6. Git·원본 보존 | 담당 코드·JSON 커밋, raw 미추적 | 코드·테스트 커밋 후 담당 경로 `git status --porcelain` 출력 없음; `git ls-files -- data/raw` 출력 없음; `git status --porcelain --ignored -- data/raw`는 `!! data/raw/` | true |
 
-이 보고서도 별도 커밋하며, 최종 `worker_done` 직전에 담당 경로의 깨끗한 상태를 재확인한다.
-다른 작업자의 파일·stage·커밋은 건드리지 않았다. 웹·CI·배포 검증은 B/C 및 코디네이터 담당이다.
+웹·CI·배포 검증은 이 보고서 범위 밖이다.
 
 ## 실제 JSON 샘플
 
@@ -98,14 +97,6 @@ CI는 `pytest -q`에서 커밋된 JSON과 합성 입력만 검사한다. 원본 
 - 새 다운로드 3개 원본 해시 일치; 조회·생성 시각을 제외한 JSON 전체 일치.
 - Python 3.12/3.14 재생성 결과에서 `generated_at`만 제외하면 JSON 전체 동일.
 
-격리 검증 파일은 삭제하지 않았다:
-
-```text
-data/raw/verification-7752f897ecaf417db3737c75e0ab63f5/venv/Scripts/python.exe
-data/raw/download-check-80b975da6de347248d4f9203125699f0/
-data/raw/python312-check-072b33a8e6f14b568ecd15bf8dba02ab/venv/Scripts/python.exe
-```
-
 Python 3.14 검증 환경은 기존 설치 패키지를 읽는 venv에 pytest를 추가했다. Python 3.12는 `data/raw` 내부에 새 런타임과 독립 venv를 만들고 고정 의존성을 설치했다. 시스템 Python 기본값·레지스트리·전역 실행파일은 변경하지 않았다.
 
 ## 해석 한계와 변경 범위
@@ -115,9 +106,9 @@ Python 3.14 검증 환경은 기존 설치 패키지를 읽는 venv에 pytest를
 - 매출은 2025년 1~4분기 합계이며 승하차는 2026년 5월이다. 이시점 비교·관찰 상관으로 수익성·인과성·창업 성공을 입증하지 않는다.
 - 출발/도착 유형은 승차와 하차 비중의 분류다. 시간대별 출근/퇴근 행동을 직접 측정하지 않는다.
 - 숫자가 같은 경우만 결정적 순서 규칙을 추가했다. 현재 실제 데이터에는 승객·매출 동률이 없고 기존 코드의 전체 순위와 일치한다.
-- 기존 `code/`, 노트북, `docs/`, `output/`, `README.md`, 다른 웹 파일, `.github/`를 수정하지 않았다. 외부 push·게시·배포·메시지는 수행하지 않았으며, 진행·완료 보고는 승인된 Orca orchestration 채널만 사용한다.
+- 기존 `code/`, 노트북, `docs/`, `output/`, `README.md`, 다른 웹 파일, `.github/`를 수정하지 않았다.
 
-담당 변경 파일:
+변경 파일:
 
 ```text
 .gitignore

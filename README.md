@@ -145,7 +145,7 @@ main push / main에서 workflow_dispatch → deploy.yml
 
 두 워크플로의 최상위 권한은 `contents: read`이며, `pages: write`와 `id-token: write`는 배포 job에만 부여합니다. 공식 액션은 실제 조회한 전체 커밋 SHA로 고정했고, 각 `uses` 옆에 릴리스 태그를 기록했습니다. CI와 배포 빌드에서는 원본 데이터를 다운로드하거나 재계산하지 않습니다.
 
-저장소의 Pages 게시 소스는 **GitHub Actions**로 설정되어 있습니다. 사용자 승인 후 2026-10-22 [PR #1](https://github.com/xoxo787/seoul-commercial-analysis/pull/1)을 `main`에 병합했으며, [배포 워크플로 실행](https://github.com/xoxo787/seoul-commercial-analysis/actions/runs/39751966336)이 성공했습니다. `configure-pages`의 자동 활성화는 꺼져 있습니다. 수동 실행은 `main`에서만 빌드·배포되고 동시 배포는 `pages` 그룹으로 제어합니다. [GitHub Pages 공식 워크플로 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+저장소의 Pages 게시 소스는 **GitHub Actions**로 설정되어 있습니다. 2026-10-22 [PR #1](https://github.com/xoxo787/seoul-commercial-analysis/pull/1)을 `main`에 병합했으며, [배포 워크플로 실행](https://github.com/xoxo787/seoul-commercial-analysis/actions/runs/39751966336)이 성공했습니다. `configure-pages`의 자동 활성화는 꺼져 있습니다. 수동 실행은 `main`에서만 빌드·배포되고 동시 배포는 `pages` 그룹으로 제어합니다. [GitHub Pages 공식 워크플로 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 배포 확인 기록 (2026-10-22):
 
@@ -230,4 +230,4 @@ R²는 소수 셋째 자리로 반올림하면 기존 값과 같고, ρ는 `0.57
 - 승하차와 매출의 기준 연도가 다르고 매출은 추정값입니다. 알짜·거품 판정은 순위 격차를 요약한 탐색 지표이며, 수익성이나 유동인구의 인과효과를 뜻하지 않습니다.
 - 역 좌표는 공식 역사마스터에서 확인한 값이며 개별 좌표 기준일은 미상입니다. 여러 노선이 있는 역은 원본의 한 노선과 실제 좌표 하나로 표시하고, 좌표를 확인할 수 없으면 `null`로 유지합니다. 지도 배경은 OpenStreetMap 외부 타일을 사용하므로 네트워크 상태의 영향을 받습니다.
 
-포트폴리오에 사용할 문구와 AI 도구 도움·사용자 결정 기록 칸은 [사용자 확인 전 초안](docs/PORTFOLIO_LINE.md)에 정리했습니다.
+포트폴리오 소개 문구 후보는 [초안](docs/PORTFOLIO_LINE.md)에 정리했습니다.

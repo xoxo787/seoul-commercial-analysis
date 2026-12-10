@@ -54,4 +54,4 @@ npx playwright install chromium
 
 적용한 공식 문서: [Vite 프로젝트 경로와 미리보기](https://vite.dev/guide/static-deploy.html), [Leaflet 마커·타일 API](https://leafletjs.com/reference.html), [Chart.js 막대 차트](https://www.chartjs.org/docs/latest/charts/bar.html), [Playwright 테스트 서버](https://playwright.dev/docs/test-webserver).
 
-외부 게시·푸시·배포를 수행하지 않았습니다. 라이브 URL은 배포 전 자리표시이며 로컬 검증 결과는 `VERIFICATION.md`에 기록합니다.
+로컬 검증 결과는 `VERIFICATION.md`에 기록합니다.
